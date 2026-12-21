@@ -65,11 +65,118 @@ Not recomputed (the assumptions of §2.5 of the second paper): the orders \|Aut 
 finitely presented quotients and simple sections, counted by coset enumeration directly or along the chain of
 Lemma 2.4; the script prints these orders as inputs and checks the chains of Lemma 2.4 for consistency.
 
+## verify_prime3_pilot.py (two lattices in P2 §6)
+
+Run from the repository root with Python 3.12, NumPy 2.3.5 and SymPy 1.14.0.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_pilot.py prime3-report.json
+```
+
+The inputs are `data/largest-groups.jsonl` and `certificates/odd-prime-masses.json`. From the two Gram matrices for type `3-(9,14)-7`, the verifier enumerates all vectors of norm up to 4 with integer bounds, checks extremality, and distinguishes the lattices by a distribution computed on the full minimal shell. Distinct images of the normal forms give a lower bound for each full automorphism group order. Counting possible images of a minimal vector and bounding the stabilizer of that vector gives the matching upper bound. The verified orders are 23,328 and 839,808.
+
+The verifier finds the centralizer orders 11,664 and 104,976 by enumerating the conjugates of each order-3 witness. It recovers the primitive components of ranks 14 and 18 and the gluing index, and returns integer isometries identifying the two fixed components and the two orthogonal complements with their actions. The JSON report includes these witnesses and the comparison with the recorded C8 mass. Establishing that these two lattices exhaust the type also requires the rootless component masses of P1 Appendix D.
+
+## verify_prime3_singleton.py (type `3-(10,12)-6`)
+
+Use the same Python, NumPy and SymPy versions as for `verify_prime3_pilot.py`.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_singleton.py prime3-singleton-report.json
+```
+
+The verifier starts from the released Gram matrix of `32.26542080.1` and verifies extremality by exact short-vector enumeration. It computes the order 26,542,080 of the generated group on 384 spanning minimal vectors. Triangle counts on the full shell constrain the possible images of a root and color its neighbors. Refining these colors in the rooted Gram graph bounds the stabilizer by 288, giving 92,160 × 288 as the matching upper bound for the full group. This computation uses the matrices and is independent of the order recorded for the presentation in P2.
+
+For the order-3 witness, the verifier reconstructs the primitive fixed and moving components and the graph of the discriminant anti-isometry. The 32 conjugates give a centralizer subgroup of order 829,440. The colored minimal-vector graphs give upper bounds of 3 for the discriminant kernel of the fixed component and 276,480 for the unitary group of the moving component. An element of the centralizer that fixes the moving component must act trivially on the discriminant group of the fixed component. The product of the two bounds gives the matching upper bound of 829,440. The report includes component bases, the gluing projections, and the comparison with C8. A proof that this lattice exhausts the type also uses the rootless component masses in Appendix D of P1.
+
+## verify_prime3_completeness.py (order-three masses and two complete types)
+
+Use Python 3.12, NumPy 2.3.5 and SymPy 1.14.0. This command uses the tracked files in this checkout.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_completeness.py prime3-completeness.json
+```
+
+The C16 and C17 implementations in `code/rank32/` evaluate both formulas in P1 Appendix D over the rationals, generating the required root-system data in memory. The verifier compares the results with the recorded weights in all 21 order-three component genera. It also reruns the two matrix verifiers above. For `3-(9,14)-7` and `3-(10,12)-6`, the verified gluing mass equals the upper bound from the two evaluated rootless masses and Proposition 4.1. The report therefore certifies two lattices in the former type and one in the latter.
+
+The report also checks two discriminant-form reductions. For `3-(13,6)-5`, the unique rootless fixed component has an automorphism group that acts isomorphically on its discriminant form, and its dual shell covers all classes of norm 2/3. For `3-(6,20)-6`, the Coxeter–Todd dual shell covers all 252 classes of norm 4/3. These tests certify the reductions used to decide extremality of individual gluings under Lemma 4.3. The component and gluing inventories for those two types require further checks.
+
+## verify_prime3_gluing_8.py (complete type `3-(10,12)-8`)
+
+Use Python 3.12, NumPy 2.3.5, SymPy 1.14.0 and a C++20 compiler. Supply `database-v2.tar.gz` from the release named in `MANIFEST.json`.
+
+```sh
+c++ -O3 -std=c++20 verify/prime3_line_set_orbits.cpp -o prime3-line-counter
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_gluing_8.py database-v2.tar.gz prime3-line-counter prime3-gluing-8.json
+```
+
+The verifier reconstructs both components from `32.48.156` and computes their group orders, 67,184,640 and 2,488,320. Their inverse orders attain the rootless masses evaluated by C17 and C16, respectively. The shortest vectors of the normalized dual of the fixed component generate `A2^6`. Their 18 discriminant lines have a stabilizer equal to the image of its automorphism group, as certified by the orbit of length 604,422. Orbits under the moving component's projective unitary group therefore give the double cosets of Proposition 4.1. The verifier finds all 33 gluing classes and their centralizer orders. It certifies 12 as extremal and returns a norm-2 witness in component coordinates for each of the remaining 21.
+
+## verify_prime3_e8_orbit.py (fixed component of `3-(12,8)-8`)
+
+Use the same compiled `prime3-line-counter`.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_e8_orbit.py prime3-line-counter prime3-e8-orbit.json
+```
+
+The verifier constructs the fixed component from the E8 Cartan matrix. It counts its automorphisms on the 240 shortest vectors of the normalized dual and checks that the inverse order attains the rootless mass. It then enumerates the orbit of the 120 discriminant lines represented by those vectors. The orbit has 56,862 elements, giving the common coset set for gluing the 51 recorded moving components of this type.
+
+## verify_prime3_12_8.py (moving components and gluings of `3-(12,8)-8`)
+
+Use the same Python, NumPy and SymPy versions and the release database used above. Build both C++20 helpers.
+
+```sh
+c++ -O3 -std=c++20 verify/prime3_12_8/enumerate_short.cpp -o prime3-exact-short
+c++ -O3 -std=c++20 verify/prime3_line_set_orbits.cpp -o prime3-line-counter
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_12_8.py database-v2.tar.gz \
+    prime3-exact-short prime3-line-counter prime3-12-8-results --workers 4
+```
+
+The verifier uses C25 identifiers to choose database rows and checks the order-three actions directly on their Gram matrices. It extracts the moving components, tests isometry with the action, and computes their full unitary groups. It constructs the two components absent from the extremal database by index-three neighbors. The sum of the reciprocal unitary orders is compared with the rootless mass evaluated by C16.
+
+For each verified component, the program partitions the common 56,862-element coset set under the induced unitary action. It writes each double coset, its centralizer order and, for every non-extremal gluing, a norm-2 witness. The final check compares the count and centralizer histogram with C8. The classes counted here are pairs consisting of a lattice and an order-three action. Use the component scripts in `verify/prime3_12_8/` to run the stages individually.
+
+The full census gives 51 moving components, 15,423 gluings, and 5,872 extremal pairs. The moving-component mass is `65919403483/2612138803200` and the extremal gluing mass is `10167465989/11197440`.
+
+## verify_prime3_8_16.py (complete type `3-(8,16)-8`)
+
+Use the same release and executable helpers.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_8_16.py database-v2.tar.gz \
+    prime3-exact-short prime3-line-counter prime3-8-16-results
+```
+
+The moving component is `A2 ⊗ E8`. Its shortest-vector graph identifies the `A2` fibers, which determines the automorphism group of the underlying lattice and the centralizer of the order-three rotation. The verifier recovers five other fixed components from the database and computes their exact automorphism groups. The fixed and moving lists attain their analytic rootless masses. The action of each fixed-component group on the common 56,862 cosets gives 77 gluings in all, every one extremal, with extremal mass `6903/6400`.
+
+## verify_prime3_6_20.py (complete type `3-(6,20)-6`)
+
+Use the same release and `prime3-exact-short` helper.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_6_20.py database-v2.tar.gz \
+    prime3-exact-short prime3-6-20-results --workers 3
+```
+
+The verifier recovers the Coxeter–Todd moving component and computes its full unitary group. Its discriminant image has index two, so each fixed component gives one or two double cosets. The program recovers 22 fixed components from the extremal database and constructs the remaining two with a 2-neighbor search on the normalized duals. Their inverse automorphism orders attain the rootless mass `3275143/7464960`. The census gives 25 double cosets, 23 extremal, and a norm-2 witness for each of the other two.
+
+## verify_assets.py (release data assets)
+
+Run `python3 -I verify/verify_assets.py ASSET_DIRECTORY --report assets.json` with the data assets of the version named in `MANIFEST.json`. The check reads each listed file and verifies its size and SHA-256 digest. Missing, unreadable or mismatched files give exit status 1. The JSON report gives the status of every asset.
+
 ## verify_database.py (the release asset of the database)
 
 `python3 verify/verify_database.py database-v2.tar.gz [report.json]` checks the release asset of the database [D],
-version 2, against this repository (standard Python only; about half an hour and 1.2 GB of memory). Without the asset it prints
-SKIP and exits with status 0. With `--label 32.<|Aut L|>.<i>` it prints the record of one lattice.
+version 2, against this repository (standard Python only; about half an hour and 1.2 GB of memory). An explicitly named missing asset, or a missing asset when `--label` is used, gives exit status 1. With both arguments omitted a missing default asset gives SKIP. With `--label 32.<|Aut L|>.<i>` the verifier prints the record of one lattice.
 
 | Section | What is checked |
 |---|---|

@@ -64,11 +64,118 @@ python3 verify/verify.py [report.json]
 有限表示の商と単純切片の位数。後者は、剰余類の数え上げで直接、または
 補題 2.4 の鎖に沿って数えたものである。スクリプトはこれらの位数を入力として表示したうえで、補題 2.4 の鎖の整合性を検査する。
 
+## verify_prime3_pilot.py（第 2 の論文 §6 の二例）
+
+Python 3.12、NumPy 2.3.5、SymPy 1.14.0 を使い、リポジトリのルートから実行する。
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_pilot.py prime3-report.json
+```
+
+入力は `data/largest-groups.jsonl` と `certificates/odd-prime-masses.json`。型 `3-(9,14)-7` の二つの Gram 行列から、ノルム4以下のベクトルを整数演算で全列挙し、極値性を確認する。最小殻全体から計算した分布により二例の非等長性を示す。表示の正規形の像が相異なることから群位数の下界を得て、最小ベクトルの像の候補数と安定化群位数の上界から同じ上界を得る。全自己同型群位数はそれぞれ23,328と839,808。
+
+位数3の作用の共役類を列挙し、中心化群位数11,664と104,976を得る。階数14と18の原始成分および貼り合わせの指数を復元し、固定成分どうしと、作用を伴う直交補どうしを結ぶ整数等長写像を得る。JSON にこれらの証人と C8 の記録値との質量照合が残る。この型の完全性の証明には、第 1 の論文の付録 D にある成分の根なし質量の評価も必要になる。
+
+## verify_prime3_singleton.py（型 `3-(10,12)-6`）
+
+`verify_prime3_pilot.py` と同じ版の Python、NumPy、SymPy を用いる。
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_singleton.py prime3-singleton-report.json
+```
+
+`32.26542080.1` の公開 Gram 行列から、整数の短ベクトル全列挙で極値性を検査する。有理空間を張る最小ベクトル384本への作用から、生成群位数26,542,080を求める。最小殻全体で計算した三角形数により根の像を92,160本に絞り、近傍の各ベクトルにも同じ不変量で色を付ける。根付き Gram グラフでこの色を細分して安定化群位数を288で抑え、全群の上界 $92,160\times288$ を得る。下界と上界が一致するので、整数行列だけから全群位数が確定する。
+
+位数3の作用から原始な固定成分と直交補、および判別形式の反等長写像のグラフを復元する。32個の共役元から中心化群の部分群の位数829,440を得る。色付き最小ベクトルグラフから、固定成分の判別群への作用の核の上界3と、直交補のユニタリ群の上界276,480を求める。直交補を点ごとに固定する中心化群の元は固定成分の判別群に自明に作用するので、中心化群位数の上界も829,440となる。出力には成分の基底、貼り合わせの射影、C8 との照合が含まれる。この格子で型が尽きることの証明には、第 1 の論文の付録 D の根なし質量の評価も使う。
+
+## verify_prime3_completeness.py（位数3の質量と二型の網羅性）
+
+Python 3.12、NumPy 2.3.5、SymPy 1.14.0 と、このリポジトリの追跡ファイルを用いる。
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_completeness.py prime3-completeness.json
+```
+
+`code/rank32/` の C16・C17 は、第1の論文の付録 D の公式を有理数で評価し、必要なルート系のデータを計算中に生成する。位数3の全21成分種で、求めた根なし質量と公開表の重みの和を照合する。上の二つの行列検査も再実行する。型 `3-(9,14)-7` と `3-(10,12)-6` では、検証済みの貼り合わせ質量の和が、再計算した成分質量と命題4.1から得た上界に一致する。したがって前者は二類、後者は一類で尽きる。
+
+型 `3-(13,6)-5` では、唯一の根なし固定成分の自己同型群が判別形式の直交群と同型であり、双対のノルム $2/3$ の殻が該当する判別類をすべて覆う。型 `3-(6,20)-6` では、Coxeter–Todd 格子の双対のノルム $4/3$ の殻が該当する252判別類をすべて覆う。これらは補題4.3で個々の貼り合わせの極値性を判定するための検査で、二型の成分と貼り合わせの全一覧には追加の検査が要る。
+
+## verify_prime3_gluing_8.py（型 `3-(10,12)-8` の全貼り合わせ）
+
+Python 3.12、NumPy 2.3.5、SymPy 1.14.0 と C++20 のコンパイラを用いる。`database-v2.tar.gz` は `MANIFEST.json` に記載した版の配布資産を使う。
+
+```sh
+c++ -O3 -std=c++20 verify/prime3_line_set_orbits.cpp -o prime3-line-counter
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_gluing_8.py database-v2.tar.gz prime3-line-counter prime3-gluing-8.json
+```
+
+`32.48.156` から両成分を復元し、群位数67,184,640と2,488,320をそれぞれ求める。その逆数が C17・C16 の根なし質量に一致する。固定成分のノルムを3倍した双対では、最短ベクトルが `A2^6` を生成する。その18本の判別直線の組の軌道は604,422要素を持ち、組を保つ群が固定成分の自己同型群の像と一致する。そこで直交補のユニタリ群の射影作用で軌道を分け、命題4.1の両側剰余類を33類すべて求める。各類の中心化群位数を計算し、極値12類を判定する。非極値21類には、成分座標でノルム2の証人を出力する。
+
+## verify_prime3_e8_orbit.py（型 `3-(12,8)-8` の固定成分）
+
+上でコンパイルした `prime3-line-counter` を用いる。
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_e8_orbit.py prime3-line-counter prime3-e8-orbit.json
+```
+
+E8 の Cartan 行列から固定成分を作り、ノルムを3倍した双対の最短ベクトル240本上で自己同型群位数を数える。逆位数と根なし質量の一致を確認する。さらに最短ベクトルが表す120本の判別直線の組の軌道を列挙し、記録された51個の直交補との貼り合わせで共有する56,862剰余類を復元する。
+
+## verify_prime3_12_8.py（型 `3-(12,8)-8` の直交補と貼り合わせ）
+
+上と同じ版の Python、NumPy、SymPy および配布データベースを使う。C++20 の補助プログラムを2本コンパイルする。
+
+```sh
+c++ -O3 -std=c++20 verify/prime3_12_8/enumerate_short.cpp -o prime3-exact-short
+c++ -O3 -std=c++20 verify/prime3_line_set_orbits.cpp -o prime3-line-counter
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_12_8.py database-v2.tar.gz \
+    prime3-exact-short prime3-line-counter prime3-12-8-results --workers 4
+```
+
+C25 の識別子で配布行を選び、Gram 行列上の位数3の作用を整数で確認する。直交補を取り出し、作用を保つ等長性と全ユニタリ群の位数を求める。極値格子のデータベースに現れない2成分は指数3の近傍から構成する。ユニタリ群の逆位数の和を、C16 で計算した根なし質量と照合する。
+
+各直交補のユニタリ群で、固定成分の56,862剰余類を軌道に分ける。両側剰余類と各中心化群の位数を出力し、非極値類にはノルム2の証人を添える。最後に類数と中心化群位数の分布を C8 と照合する。ここで数える類は、格子とその位数3の作用の組である。各段階は `verify/prime3_12_8/` 以下のスクリプトでも実行できる。
+
+直交補は51類、貼り合わせは15,423類、うち極値の組は5,872類。直交補の質量は `65919403483/2612138803200`、極値の貼り合わせの質量は `10167465989/11197440`。
+
+## verify_prime3_8_16.py（型 `3-(8,16)-8` の全貼り合わせ）
+
+上と同じ配布資産と補助プログラムを使う。
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_8_16.py database-v2.tar.gz \
+    prime3-exact-short prime3-line-counter prime3-8-16-results
+```
+
+直交補は `A2 ⊗ E8`。最短ベクトルのグラフから `A2` に対応する部分を識別し、格子の自己同型群と位数3の作用の中心化群を求める。ほかの5固定成分を配布データベースから復元し、全自己同型群位数を求める。固定成分と直交補の逆群位数の和は、各々の根なし質量に一致する。全固定成分について共通の56,862剰余類を軌道に分けると、77類の貼り合わせが得られ、すべて極値を与える。極値の貼り合わせの質量は `6903/6400`。
+
+## verify_prime3_6_20.py（型 `3-(6,20)-6` の全貼り合わせ）
+
+上と同じ配布資産と `prime3-exact-short` を使う。
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_6_20.py database-v2.tar.gz \
+    prime3-exact-short prime3-6-20-results --workers 3
+```
+
+Coxeter–Todd 直交補を復元し、全ユニタリ群と判別群への像を求める。その像は指数2であり、固定成分ごとの貼り合わせは1類または2類になる。22固定成分は極値の配布データベースから復元し、残る2成分はノルムを3倍した双対の2近傍から構成する。全固定成分の逆群位数の和は根なし質量 `3275143/7464960` に一致する。貼り合わせ25類のうち23類が極値で、残る2類にノルム2の証人を出す。
+
+## verify_assets.py（リリースのデータ資産）
+
+`MANIFEST.json` に記載した版のデータ資産を保存し、`python3 -I verify/verify_assets.py ASSET_DIRECTORY --report assets.json` を実行する。各ファイルのサイズと SHA-256 を照合する。不足、読込不能、不一致があれば終了ステータスは1になり、JSON に全資産の状態が残る。
+
 ## verify_database.py（データベースのリリースの添付ファイル）
 
 `python3 verify/verify_database.py database-v2.tar.gz [report.json]` は、データベース [D]、
-版 2 のリリースの添付ファイルを、このリポジトリと照合する（Python の標準ライブラリだけを用いる。約 30 分、メモリは 1.2 GB）。なお、添付ファイルが無いときは
-SKIP と表示し、ステータス 0 で終了する。また、`--label 32.<|Aut L|>.<i>` を付けると、1 個の格子の記録を表示する。
+版 2 のリリースの添付ファイルを、このリポジトリと照合する（Python の標準ライブラリだけを用いる。約 30 分、メモリは 1.2 GB）。ファイルを明示した場合や `--label` を指定した場合、ファイルの不足は終了ステータス1となる。両方の指定を省略して既定のファイルが無い場合は SKIP と表示する。`--label 32.<|Aut L|>.<i>` を付けると1個の格子の記録を表示する。
 
 | 節 | 検査の内容 |
 |---|---|

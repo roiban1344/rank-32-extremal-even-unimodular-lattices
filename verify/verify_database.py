@@ -3,12 +3,13 @@
 Usage, from the repository root, after downloading the asset:
     python3 verify/verify_database.py [database-v2.tar.gz] [report.json]
     python3 verify/verify_database.py [database-v2.tar.gz] --label 32.62208.1      (print one record)
-The asset is the argument ending in .tar.gz, by default database-v2.tar.gz in the repository root.  Without the
-asset the script prints SKIP and exits with status 0, so that the other checks can run on a copy without assets.
+The asset is the argument ending in .tar.gz, by default database-v2.tar.gz in the repository root.
+If a named asset or the asset requested by --label is missing, the script exits with status 1.
+With neither argument it can skip a missing default asset and exit with status 0.
 (Version 1, database-v1.tar.gz, can be given as the argument too; it fails check E for the 182 lattices with
 Aut L = C_8 or C_16, whose generators in version 1 generate only C_4.)
 
-Needs only the Python standard library.  Exit status 0 means that every check passed.  All arithmetic is exact
+Needs only the Python standard library.  A full check exits with status 0 if every check passed.  All arithmetic is exact
 integer arithmetic.  The full check reads all 143329 lattices and takes about half an hour and about 1.2 GB of memory.
 
 What is checked:
@@ -146,9 +147,15 @@ def main():
     reports = [a for a in args if a.endswith('.json')]
     asset = Path(assets[0]) if assets else ROOT / 'database-v2.tar.gz'
     if not asset.is_file():
-        print(f'SKIP database: {asset} not found (download the release asset database-v2.tar.gz to check it)')
+        required = bool(assets) or label is not None
+        status = 'FAIL' if required else 'SKIP'
+        print(f'{status} database: {asset} not found (download the release asset database-v2.tar.gz to check it)')
         if reports:
-            Path(reports[0]).write_text(json.dumps({'checks': [], 'failures': 0, 'skipped': str(asset)}, indent=1) + '\n')
+            key = 'missing_asset' if required else 'skipped'
+            report = {'checks': [], 'failures': int(required), key: str(asset)}
+            Path(reports[0]).write_text(json.dumps(report, indent=1) + '\n')
+        if required:
+            raise SystemExit(1)
         return
     tar, members = open_asset(asset)
     read = lambda name: tar.extractfile(members[name]).read()

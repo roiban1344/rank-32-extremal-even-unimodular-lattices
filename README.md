@@ -65,21 +65,24 @@ coset enumeration are taken as stated (§2.5 of the second paper).
 
 ## Reproducing
 
-There are three levels, from cheap to expensive.
+1. **Check the certificates.** Run `python3 verify/verify.py` and `python3 verify/verify_p2.py`. The first checks the
+   exact arithmetic of the final count and replays the classification bookkeeping from the saved rows. The
+   [verification guide](verify/README.md) gives the inputs used by each check.
+2. **Check the release data.** The seven current data assets are listed with their sizes and SHA-256 digests in
+   `MANIFEST.json` under `release_assets`. Run `python3 verify/verify_assets.py ASSET_DIRECTORY` on the downloaded
+   files. The database check verifies every Gram matrix and generator. For orders at most $10^6$ it also
+   verifies the order of the generated subgroup. The proof of the upper bound for the full group is a separate
+   step described in §7.1 of the first paper.
+3. **Replay individual computations.** [Code and environment](code/README.md) describes the available producer
+   programs and their inputs. The intermediate archive `computation-outputs.tar.gz` is planned for a later
+   release. The [verification guide](verify/README.md) also gives commands for recomputing several gluing lists
+   directly from the released Gram matrices and the files in this repository.
 
-1. **The repository.** `python3 verify/verify.py` and `python3 verify/verify_p2.py`, as above (about half a minute and one minute). `verify/README.md` lists every check and what
-   it takes as input.
-2. **One computation.** Table 11 of the first paper (`paper/computations.typ`) names, for each computation C1, C2, ...,
-   its certificate here; C10, C13, C21 and C30 to C38 have none, nor have A1, ..., A16 of Table 11 of the second paper
-   (`paper/computations-p2.typ`). The programs of the computations are not part of this version, so this level is not
-   available yet; they are to be added under `code/`. They need SageMath, PARI/GP, GAP and bliss, and some ran for
-   hours to days (Table 11).
-   The papers of this version still refer to the record [Rec], which is no longer distributed: the places `C<n>/` and
-   `A<n>/` in the two Tables 11, two rows of Table 12, §7 and §7.4 and the references of the first paper, and §9 of the
-   second. The next version of the papers is to drop these references.
-3. **The data.** The release assets hold the lists and records the certificates were exported from; their sizes and
-   SHA-256 digests are in `MANIFEST.json` (field `release_assets`) and in Table 12 of the first paper. The certificates name the computations they come from in their field
-   `computations`.
+**Release note for v2026-11-14.2.** Table 12 of the first paper lists two historical archives,
+`research-record.tar.gz` and `research-runs.tar.gz`. Their distribution has ended. The references to [Rec] in
+§7, the two Tables 11 and the bibliography of the first paper, and §9 of the second paper, describe that older
+layout. The seven remaining entries of Table 12 agree with the current release manifest. The `computations`
+field in each certificate gives the computation IDs used in the papers.
 
 ## Typesetting
 
