@@ -11,6 +11,8 @@ Commands (all write to --out, default results/C11):
   target                the target of the enumeration: m(emptyset) and the masses by root system and by
                         number of roots, from table-r16.json and solve-r16.json -> enumeration-target.json
   check                 small checks: dynamic programming against brute force, known values, block equivalences
+The check and splitcheck commands exit with status 1 on a mismatch. Target requires the same positive
+rootless mass in both input files.
 Inputs: none (only the formula and the tables of root systems).
 Time: rank 4 and 8 take seconds; rank 12 about 4 minutes; rank 16 about one CPU hour (solve).
 
@@ -27,6 +29,8 @@ Z[i] 上の階数 16 のエルミート格子のルート無しの質量 M_2 と
   target                列挙の目標値：m(emptyset) と、ルート系ごと・ルートの本数ごとの質量。table-r16.json と
                         solve-r16.json から -> enumeration-target.json
   check                 小さい検算：動的計画と全列挙の照合、既知の値、ブロックの同値
+check と splitcheck は不一致があれば終了状態 1 を返す。target は二つの入力ファイルでルート無しの質量が
+同じ正の値であることを確かめる。
 入力：無し（式とルート系の表だけから計算する）。
 時間：階数 4 と 8 は数秒。階数 12 は約 4 分。階数 16 は solve が約 1 CPU 時間。
 """
@@ -85,9 +89,15 @@ def mode_check():
             print("  dp", dp, "\n  br", br)
     print("mismatches between dynamic programming and brute force:", bad, "/", len(tests))
     # 2. known values: mean number of roots, unimodular T / 既知の値：ルートの本数の平均、ユニモジュラーの T
-    print("mean number of roots r=16:", A_value({("A", 1): 1}, 16) / S_mass(16), Fr(16320, 3617))
-    print("mean number of roots r=12:", A_value({("A", 1): 1}, 12) / S_mass(12), Fr(65520, 691))
-    print("A_8(E_8^g) = mu_4:", A_value({("Eg", 8): 1}, 8) == S_mass(4), " A_12(E_8[i]) = mu_4:", A_value({("E", 8): 1}, 12) == S_mass(4))
+    for rank, expected in ((16, Fr(16320, 3617)), (12, Fr(65520, 691))):
+        actual = A_value({("A", 1): 1}, rank) / S_mass(rank)
+        print(f"mean number of roots r={rank}:", actual, expected)
+        bad += actual != expected
+    mu4 = S_mass(4)
+    eg_ok = A_value({("Eg", 8): 1}, 8) == mu4
+    e_ok = A_value({("E", 8): 1}, 12) == mu4
+    print("A_8(E_8^g) = mu_4:", eg_ok, " A_12(E_8[i]) = mu_4:", e_ok)
+    bad += (not eg_ok) + (not e_ok)
 
     # 3. equivalence of blocks: the distributions of (ann, q) agree / ブロックの同値：元の (ann, q) の分布が一致するか
     def dist(bl):
@@ -98,9 +108,15 @@ def mode_check():
         return c
 
     for e in (1, 2):
-        print("equivalence of d^2, e =", e, dist([("d", e, 1)] * 2) == dist([("d", e, 3)] * 2))
+        ok = dist([("d", e, 1)] * 2) == dist([("d", e, 3)] * 2)
+        print("equivalence of d^2, e =", e, ok)
+        bad += not ok
     for e in (0, 1):
-        print("equivalence of P^2, e =", e, dist([("P", e, 1)] * 2) == dist([("P", e, 0)] * 2))
+        ok = dist([("P", e, 1)] * 2) == dist([("P", e, 0)] * 2)
+        print("equivalence of P^2, e =", e, ok)
+        bad += not ok
+    if bad:
+        raise SystemExit(f"C11 check: {bad} mismatches")
 
 
 def mode_splitcheck():
@@ -150,6 +166,8 @@ def mode_splitcheck():
     res = {"checked": checked, "bad": bad}
     hm._write_json(hm.OUT / "splitcheck.json", res)
     print(res)
+    if bad:
+        raise SystemExit(f"C11 splitcheck: {bad} mismatches")
 
 
 def mode_target():
@@ -164,12 +182,17 @@ def mode_target():
 
     rows = []
     strata = defaultdict(Fr)
+    empty_masses = []
     for x in tb["rows"]:
         T = ast.literal_eval(x["type"])
         m = Fr(x["mass"])
+        if not T:
+            empty_masses.append(m)
         strata[x["roots"]] += m
         rows.append({"root_lattice": " + ".join(f"{nm(Y)}^{k}" if k > 1 else nm(Y) for Y, k in T) or "(rootless)", "key": x["type"], "roots": x["roots"], "mass": x["mass"], "mass_float": float(m)})
     me = Fr(sv["m_empty"])
+    if empty_masses != [me] or me <= 0:
+        raise SystemExit(f"C11 target: solve-r16.json has {me}; table-r16.json has {empty_masses}")
     mu = S_mass(16)
     out = {
         "purpose": "target value for the completion of the enumeration of the Gaussian lattices of rank 16 (computation C12)",

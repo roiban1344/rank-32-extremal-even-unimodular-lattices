@@ -21,6 +21,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))   # code/ as the import root / code/ を import の起点にする
 
+from produce.gaussian import rootless_hermitian_mass_gaussian as cli  # noqa: E402
 from rank32 import hermitian_mass_gaussian as hm  # noqa: E402
 
 D11, D13, D21 = ("d", 1, 1), ("d", 1, 3), ("d", 2, 1)
@@ -47,3 +48,35 @@ def test_small_ranks(tmp_path):
     assert len(nz) == 3 and all(v > 0 for v in nz.values())
     stats, trans, trans2 = hm._cache_from_json(json.loads((tmp_path / "cache-r8.json").read_text()))
     assert stats == hm._stats_store and trans == hm._trans and trans2 == hm._trans2
+
+
+def test_check_fails_on_mismatch(monkeypatch):
+    monkeypatch.setattr(cli, "brute_stats", lambda blocks: {})
+    with pytest.raises(SystemExit, match="C11 check:"):
+        cli.mode_check()
+
+
+def test_splitcheck_fails_and_saves_report(tmp_path, monkeypatch):
+    monkeypatch.setattr(hm, "OUT", tmp_path)
+    for rank in (4, 8, 12, 16):
+        (tmp_path / f"table-r{rank}.json").write_text('{"rows": []}')
+    with pytest.raises(SystemExit, match="C11 splitcheck:"):
+        cli.mode_splitcheck()
+    assert json.loads((tmp_path / "splitcheck.json").read_text())["bad"] > 0
+
+
+def test_target_requires_matching_rootless_masses(tmp_path, monkeypatch):
+    monkeypatch.setattr(hm, "OUT", tmp_path)
+    table = tmp_path / "table-r16.json"
+    solve = tmp_path / "solve-r16.json"
+    table.write_text('{"rows": [{"type": "()", "roots": 0, "mass": "1/2"}]}')
+    solve.write_text('{"m_empty": "1/2"}')
+    cli.mode_target()
+    target = tmp_path / "enumeration-target.json"
+    previous = target.read_bytes()
+    assert json.loads(previous)["target_mass"]["fraction"] == "1/2"
+
+    solve.write_text('{"m_empty": "1/3"}')
+    with pytest.raises(SystemExit, match="C11 target:"):
+        cli.mode_target()
+    assert target.read_bytes() == previous
