@@ -78,6 +78,19 @@ The inputs are `data/largest-groups.jsonl` and `certificates/odd-prime-masses.js
 
 The verifier finds the centralizer orders 11,664 and 104,976 by enumerating the conjugates of each order-3 witness. It recovers the primitive components of ranks 14 and 18 and the gluing index, and returns integer isometries identifying the two fixed components and the two orthogonal complements with their actions. The JSON report includes these witnesses and the comparison with the recorded C8 mass. Establishing that these two lattices exhaust the type also requires the rootless component masses of P1 Appendix D.
 
+## verify_prime3_singleton.py (type `3-(10,12)-6`)
+
+Use the same Python, NumPy and SymPy versions as for `verify_prime3_pilot.py`.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_singleton.py prime3-singleton-report.json
+```
+
+The verifier starts from the released Gram matrix of `32.26542080.1` and verifies extremality by exact short-vector enumeration. It computes the order 26,542,080 of the generated group on 384 spanning minimal vectors. The rooted Gram-graph test gives the same upper bound for the full group, independently of the order supplied for the presentation in P2.
+
+For the order-3 witness, the verifier reconstructs the primitive fixed and moving components and the graph of the discriminant anti-isometry. The 32 conjugates give a centralizer subgroup of order 829,440. The colored minimal-vector graphs give upper bounds of 3 for the discriminant kernel of the fixed component and 276,480 for the unitary group of the moving component. An element of the centralizer that fixes the moving component must act trivially on the discriminant group of the fixed component. The product of the two bounds gives the matching upper bound of 829,440. The report includes component bases, the gluing projections, and the comparison with C8. A proof that this lattice exhausts the type also uses the rootless component masses in Appendix D of P1.
+
 ## verify_database.py (the release asset of the database)
 
 `python3 verify/verify_database.py database-v2.tar.gz [report.json]` checks the release asset of the database [D],

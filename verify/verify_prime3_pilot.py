@@ -313,8 +313,8 @@ def component_data(basis, G, action):
     return reduced, reduced.T * G * reduced, on_component
 
 
-def component_graph(gram, action):
-    data = integer_ldlt(gram.tolist(), 3**7)
+def component_graph(gram, action, determinant=3**7):
+    data = integer_ldlt(gram.tolist(), determinant)
     half = np.asarray(list(enumerate_short(data, 4)), dtype=np.int64)
     shell = np.concatenate((half, -half))
     gram_rows = checked_matmul(shell, np.asarray(gram.tolist(), dtype=np.int64))
