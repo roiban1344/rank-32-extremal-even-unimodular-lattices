@@ -126,6 +126,24 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 
 E8 の Cartan 行列から固定成分を作り、ノルムを3倍した双対の最短ベクトル240本上で自己同型群位数を数える。逆位数と根なし質量の一致を確認する。さらに最短ベクトルが表す120本の判別直線の組の軌道を列挙し、記録された51個の直交補との貼り合わせで共有する56,862剰余類を復元する。
 
+## verify_prime3_12_8.py（型 `3-(12,8)-8` の直交補と貼り合わせ）
+
+上と同じ版の Python、NumPy、SymPy および配布データベースを使う。C++20 の補助プログラムを2本コンパイルする。
+
+```sh
+c++ -O3 -std=c++20 verify/prime3_12_8/enumerate_short.cpp -o prime3-exact-short
+c++ -O3 -std=c++20 verify/prime3_line_set_orbits.cpp -o prime3-line-counter
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_12_8.py database-v2.tar.gz \
+    prime3-exact-short prime3-line-counter prime3-12-8-results --workers 4
+```
+
+C25 の識別子で配布行を選び、Gram 行列上の位数3の作用を整数で確認する。直交補を取り出し、作用を保つ等長性と全ユニタリ群の位数を求める。極値格子のデータベースに現れない2成分は指数3の近傍から構成する。ユニタリ群の逆位数の和を、C16 で計算した根なし質量と照合する。
+
+各直交補のユニタリ群で、固定成分の56,862剰余類を軌道に分ける。両側剰余類と各中心化群の位数を出力し、非極値類にはノルム2の証人を添える。最後に類数と中心化群位数の分布を C8 と照合する。ここで数える類は、格子とその位数3の作用の組である。各段階は `verify/prime3_12_8/` 以下のスクリプトでも実行できる。
+
+直交補は51類、貼り合わせは15,423類、うち極値の組は5,872類。直交補の質量は `65919403483/2612138803200`、極値の貼り合わせの質量は `10167465989/11197440`。
+
 ## verify_assets.py（リリースのデータ資産）
 
 `MANIFEST.json` に記載した版のデータ資産を保存し、`python3 -I verify/verify_assets.py ASSET_DIRECTORY --report assets.json` を実行する。各ファイルのサイズと SHA-256 を照合する。不足、読込不能、不一致があれば終了ステータスは1になり、JSON に全資産の状態が残る。

@@ -368,13 +368,14 @@ def moving_projective_group(dual, h, projection, lines, index, weights, stabiliz
 
 
 def count_gluings(counter, orbit_bound, lines, index, weights, walls, orthogonal, reflections, unitary,
-                  projection_F, projection_Z, primal_F, primal_Z, short_F, short_Z, order_Z, pilot):
+                  projection_F, projection_Z, primal_F, primal_Z, short_F, short_Z, order_Z, pilot, *, counter_args=()):
     require, multiply = pilot["require"], pilot["checked_matmul"]
     forbidden = set(walls[1])
     records = [(len(lines), len(reflections), len(unitary), len(forbidden), orbit_bound),
                walls[0], walls[1], *reflections, *unitary]
     stdin = "\n".join(" ".join(map(str, row)) for row in records) + "\n"
-    raw = subprocess.run([str(counter.resolve())], input=stdin, text=True, capture_output=True, check=True)
+    raw = subprocess.run([str(counter.resolve()), *counter_args], input=stdin, text=True,
+                         capture_output=True, check=True)
     result = json.loads(raw.stdout)
     require(result["orbit_size"] == orbit_bound
             and sum(row["size"] for row in result["double_cosets"]) == orbit_bound, "The double cosets do not exhaust the orbit")

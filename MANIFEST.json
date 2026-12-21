@@ -300,13 +300,13 @@
   },
   {
    "path": "verify/README.ja.md",
-   "bytes": 20917,
-   "sha256": "dfba70b1076f643099691bba6a0a74337dd4125e467a860fdda28ee1b9b6459e"
+   "bytes": 22525,
+   "sha256": "36efa57c86e115a8a74c91f9bfe636ac8ddd4165d80ea868e1ed6052909bd2ea"
   },
   {
    "path": "verify/README.md",
-   "bytes": 18922,
-   "sha256": "4ff8589b20fa5963b6025f103bd09d1c60384693f52022a04b5bebfc3d8849f5"
+   "bytes": 20561,
+   "sha256": "8d1127a6da5a7a06a94c239aa95ee98a7ab8bdb846ef6e1a7d34f27a2a994245"
   },
   {
    "path": "verify/check_exponent9.py",
@@ -322,6 +322,36 @@
    "path": "verify/check_quadratic2_orbits.py",
    "bytes": 4218,
    "sha256": "5b41ad10448808628a40883188ac173fc09fe63f8e8410cab89c3817df893add"
+  },
+  {
+   "path": "verify/prime3_12_8/compare_census.py",
+   "bytes": 3434,
+   "sha256": "773be82b6c0ac6b55d2364d3203876277dc785d41114c95512ad8e027fce9d98"
+  },
+  {
+   "path": "verify/prime3_12_8/component_groups.py",
+   "bytes": 16469,
+   "sha256": "8333adc4d25ddb4f24992606a1f608db1732360d7764f5387ba6ad9b6188c936"
+  },
+  {
+   "path": "verify/prime3_12_8/component_neighbors.py",
+   "bytes": 10248,
+   "sha256": "c1a1c3ab18d6a3ca59f5bcdbdfef6b4cc7cbc5edecf4c976cc3b760bbbf703c6"
+  },
+  {
+   "path": "verify/prime3_12_8/enumerate_short.cpp",
+   "bytes": 3470,
+   "sha256": "e9b7860cf4a676da99a6d93a3c02db4c1f0e5b84445cb7c61c382137e8703cd3"
+  },
+  {
+   "path": "verify/prime3_12_8/gluing_census.py",
+   "bytes": 7834,
+   "sha256": "3b1c233888efc16aecdbe60ff956233009c23fedbab11e8f515a7d57014cc3ea"
+  },
+  {
+   "path": "verify/prime3_12_8/recover_components.py",
+   "bytes": 9472,
+   "sha256": "5bc8020c72a5a2f48c8e63b23facea6857e0e5a3b1e9dd35629fa530ed115bae"
   },
   {
    "path": "verify/prime3_line_set_orbits.cpp",
@@ -349,6 +379,11 @@
    "sha256": "750077e4df55ac27aea1e97b8ac59485bd4e690ea915f76369384adc2a6fd4da"
   },
   {
+   "path": "verify/verify_prime3_12_8.py",
+   "bytes": 2142,
+   "sha256": "4282e80420b1e84be92c54e9c5c8b2a164ad08090b0b656aa7eb8249810d885f"
+  },
+  {
    "path": "verify/verify_prime3_completeness.py",
    "bytes": 8448,
    "sha256": "d1ca4d9ce7b0b131d81a245ac66a6717607891c556ed205adec3fe166e45f9b9"
@@ -360,8 +395,8 @@
   },
   {
    "path": "verify/verify_prime3_gluing_8.py",
-   "bytes": 24024,
-   "sha256": "e50e9aa845e2eb5d5e193bda724e1d61310252104ed2bd8c68233e234e9f3537"
+   "bytes": 24084,
+   "sha256": "d9ee65b867bdd9139670d407df425654b4af09d7f9bd15653c82160d98d5fd42"
   },
   {
    "path": "verify/verify_prime3_pilot.py",

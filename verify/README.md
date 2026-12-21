@@ -127,6 +127,24 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 
 The verifier constructs the fixed component from the E8 Cartan matrix. It counts its automorphisms on the 240 shortest vectors of the normalized dual and checks that the inverse order attains the rootless mass. It then enumerates the orbit of the 120 discriminant lines represented by those vectors. The orbit has 56,862 elements, giving the common coset set for gluing the 51 recorded moving components of this type.
 
+## verify_prime3_12_8.py (moving components and gluings of `3-(12,8)-8`)
+
+Use the same Python, NumPy and SymPy versions and the release database used above. Build both C++20 helpers.
+
+```sh
+c++ -O3 -std=c++20 verify/prime3_12_8/enumerate_short.cpp -o prime3-exact-short
+c++ -O3 -std=c++20 verify/prime3_line_set_orbits.cpp -o prime3-line-counter
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_12_8.py database-v2.tar.gz \
+    prime3-exact-short prime3-line-counter prime3-12-8-results --workers 4
+```
+
+The verifier uses C25 identifiers to choose database rows and checks the order-three actions directly on their Gram matrices. It extracts the moving components, tests isometry with the action, and computes their full unitary groups. It constructs the two components absent from the extremal database by index-three neighbors. The sum of the reciprocal unitary orders is compared with the rootless mass evaluated by C16.
+
+For each verified component, the program partitions the common 56,862-element coset set under the induced unitary action. It writes each double coset, its centralizer order and, for every non-extremal gluing, a norm-2 witness. The final check compares the count and centralizer histogram with C8. The classes counted here are pairs consisting of a lattice and an order-three action. Use the component scripts in `verify/prime3_12_8/` to run the stages individually.
+
+The full census gives 51 moving components, 15,423 gluings, and 5,872 extremal pairs. The moving-component mass is `65919403483/2612138803200` and the extremal gluing mass is `10167465989/11197440`.
+
 ## verify_assets.py (release data assets)
 
 Run `python3 -I verify/verify_assets.py ASSET_DIRECTORY --report assets.json` with the data assets of the version named in `MANIFEST.json`. The check reads each listed file and verifies its size and SHA-256 digest. Missing, unreadable or mismatched files give exit status 1. The JSON report gives the status of every asset.
