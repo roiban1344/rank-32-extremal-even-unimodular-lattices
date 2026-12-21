@@ -1,10 +1,11 @@
 #import "style.typ": *
 #import "computations.typ": *
 #import "style-ja.typ": *
+#let _version = json("release-files.json").at("version", default: "v(research draft)")
 #show: paper.with(
   lang: "ja", title: [階数 32 の極値偶ユニモジュラー格子の個数の、元の割り当てによる計算],
   subtitle: [『階数 32 の極値偶ユニモジュラー格子』への補助ノート],
-  authors: [roiban1344], date: [版 2026-11-14.2],
+  authors: [roiban1344], date: [版 #_version.slice(1)],
 )
 #show: ja-rules
 

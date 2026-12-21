@@ -67,8 +67,6 @@
 )
 
 #let release-content-ja = (
-  "research-record.tar.gz": [研究記録 [Rec]: 計算ごとのプログラム、検証のノート、索引],
-  "research-runs.tar.gz": [研究記録のプログラムの実行の記録（ローカルのパスは伏せてある）],
   "gaussian-walk-grams-1.jsonl.gz": [第 1 の近傍のランダムウォークが出会ったエルミート $ZZ[i]$-格子の Gram 行列],
   "gaussian-walk-grams-2.jsonl.gz": [第 2 の近傍のランダムウォークが出会った Gram 行列],
   "gaussian-classes.jsonl.gz": [命題 4.6 のルートを持たないエルミート $ZZ[i]$-格子 $76742$ 個: キー、$D$、$|U|$、$f$、重み、Gram 行列 $G$、および $W G W^sans(T) = G$、$W^2 = -1$ を満たす $W$],

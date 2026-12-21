@@ -7,7 +7,8 @@ Needs only the Python standard library and the files of this repository (no
 release assets).  Exit status 0 means that every check passed.
 
 What is checked (details in verify/README.md):
-  A  digests of all files listed in MANIFEST.json;
+  A  digests of all files listed in MANIFEST.json and the release
+     version and asset metadata in Table 12;
   B  every computation cited in the paper is in its Table 11;
   C  the six rational infeasibility certificates of Appendix B.1.1;
   D  identity (5.1): King's mass and the classified lattices give an integer,
@@ -265,6 +266,21 @@ class Checks:
         print('PASS' if ok else 'FAIL', section, name, detail)
 
 
+def release_metadata_matches(manifest, table):
+    def assets(rows):
+        return {row['name']: (row['bytes'], row['sha256']) for row in rows}
+
+    released = manifest['release_assets']
+    listed = table['files']
+    manifest_assets, table_assets = assets(released), assets(listed)
+    return (
+        manifest['version'] == table['version']
+        and len(manifest_assets) == len(released)
+        and len(table_assets) == len(listed)
+        and manifest_assets == table_assets
+    )
+
+
 def main():
     c = Checks()
     paper_files = sorted(PAPER.glob('*.typ'))
@@ -278,6 +294,9 @@ def main():
         m = load(manifest)
         bad = [f['path'] for f in m['files'] if not (ROOT / f['path']).is_file() or sha256(ROOT / f['path']) != f['sha256']]
         c('A', 'files match MANIFEST.json', not bad, f"{len(m['files'])} files; mismatches {bad[:5]}")
+        release = PAPER / 'release-files.json'
+        c('A', 'Table 12 matches the release version and asset metadata',
+          release.is_file() and release_metadata_matches(m, load(release)))
     else:
         c('A', 'MANIFEST.json present', False)
 

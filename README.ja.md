@@ -55,11 +55,11 @@ python3 verify/verify_p2.py
 2. **配布データの検算。** 現行リリースの7資産のサイズと SHA-256 は `MANIFEST.json` の `release_assets` にある。ダウンロード先に対して `python3 verify/verify_assets.py ASSET_DIRECTORY` を実行する。データベース検査では全 Gram 行列と全生成元を検査し、位数が $10^6$ 以下の行では生成される部分群の位数も確認する。全自己同型群の上界を求める手順は第1論文 §7.1 にある。
 3. **個別計算の再実行。** 収録済みの生成プログラムとその入力、環境は [コードの手引き](code/README.ja.md) を参照する。中間資産 `computation-outputs.tar.gz` は後続版で配布予定。[検査の手引き](verify/README.ja.md) には、配布 Gram 行列とリポジトリ内のファイルから一部の貼り合わせ一覧を再計算する手順もある。
 
-**v2026-11-14.2 の配布に関する注記。** 第1論文の表12には、配布を終了した `research-record.tar.gz` と `research-runs.tar.gz` の2行が残っている。第1論文 §7、両論文の表11、第1論文の文献表および第2論文 §9 の [Rec] 参照は旧来の構成を指す。表12の残り7行は現行リリースのマニフェストと一致する。証明書の `computations` フィールドは論文の計算番号を示す。
+第1論文の表12とリリースのマニフェストは、同じ7資産を挙げる。証明書の `computations` フィールドは論文の計算番号を示す。
 
 ## 組版
 
-`paper/` の PDF は、隣にあるソースから Typst 0.14.2 で組んだ。たとえば `typst compile paper/extremal-lattices-rank-32.typ`。PDF は、Typst に付属するフォント New Computer Modern、New Computer Modern Math、Libertinus Serif、DejaVu Sans Mono と、別にインストールが必要な DejaVu Sans を使う。なお、Typst の別の版や別のフォントでは、文章は同じであるが、改行と改頁が変わることがある。
+`paper/` の PDF は、隣にあるソースから Typst 0.14.2 で組んだ。たとえば `typst compile paper/extremal-lattices-rank-32.typ`。同じ PDF を再現するには、マニフェストの `source_date_epoch` を `--creation-timestamp` に渡す。PDF は、Typst に付属するフォント New Computer Modern、New Computer Modern Math、Libertinus Serif、DejaVu Sans Mono と、別にインストールが必要な DejaVu Sans を使う。なお、Typst の別の版や別のフォントでは、文章は同じであるが、改行と改頁が変わることがある。
 
 日本語版（`*.ja.typ`）は、これらに加えて IPAex 明朝と IPAex ゴシックを使う。これらも別にインストールが必要である。
 

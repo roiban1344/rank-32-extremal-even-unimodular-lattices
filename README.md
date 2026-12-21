@@ -78,16 +78,14 @@ coset enumeration are taken as stated (§2.5 of the second paper).
    release. The [verification guide](verify/README.md) also gives commands for recomputing several gluing lists
    directly from the released Gram matrices and the files in this repository.
 
-**Release note for v2026-11-14.2.** Table 12 of the first paper lists two historical archives,
-`research-record.tar.gz` and `research-runs.tar.gz`. Their distribution has ended. The references to [Rec] in
-§7, the two Tables 11 and the bibliography of the first paper, and §9 of the second paper, describe that older
-layout. The seven remaining entries of Table 12 agree with the current release manifest. The `computations`
-field in each certificate gives the computation IDs used in the papers.
+The release manifest and Table 12 of the first paper list the same seven release data assets.
+The `computations` field in each certificate gives the computation IDs used in the papers.
 
 ## Typesetting
 
 The PDFs in `paper/` were typeset from the sources next to them with Typst 0.14.2, for example
-`typst compile paper/extremal-lattices-rank-32.typ`. The PDFs use the fonts New Computer Modern, New Computer Modern
+`typst compile paper/extremal-lattices-rank-32.typ`. For a reproducible build, pass the manifest's `source_date_epoch`
+as `--creation-timestamp`. The PDFs use the fonts New Computer Modern, New Computer Modern
 Math, Libertinus Serif and DejaVu Sans Mono, which come with Typst, and DejaVu Sans, which must be installed. With another version of Typst or other fonts the text is the same but line and page breaks may differ.
 The Japanese versions (`*.ja.typ`) also use IPAex Mincho and IPAex Gothic, which must be installed.
 

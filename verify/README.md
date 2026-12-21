@@ -32,7 +32,7 @@ and does not recompute it.
 
 | Section | Check |
 |---|---|
-| A | every file listed in `MANIFEST.json` has the recorded SHA-256 digest |
+| A | the files in `MANIFEST.json` have the recorded SHA-256 digests, and the version and release asset metadata agree with Table 12 of the first paper |
 | B | every computation cited in the paper appears in its ledger (Table 11) |
 | C | the six rational certificates of §B.1.1: multipliers y ≥ 0 with yA = 0 and yb = −1; and the inequalities themselves, rebuilt from the stored bases of theta series and dual theta series (normalizations, non-negative coefficients, gluing equations), with the numbers N(j) of classes with q = 2j/p recomputed from (p, d, s) by Lemma 2.1(i). The bases, that is the spaces of modular forms, are inputs |
 | D | identity (5.1): N = 2m + Σ (1 − 2/\|Aut L\|) is an integer for King's mass m and the classified lattices; the totals stated in Theorems A and B; Table 8; Table 9 read from the paper and compared with the data cell by cell |
@@ -45,7 +45,7 @@ and does not recompute it.
 **What is not checked here.** The completeness identities are added again from their terms (section I), but the
 terms themselves are not recomputed: the automorphism groups and stabilizers, the numbers of decompositions and of good lines g(Z_+), the masses of genera and rootless masses,
 and the isometry decisions that make the listed classes distinct. They rest on the arguments of the paper (Table 7) and on the assumptions about
-the software (Table 10). The programs that computed them are not part of this version; they are to be added under `code/`.
+the software (Table 10). See the [producer programs](../code/README.md) and the additional checkers described below for the available replay and recomputation commands.
 
 ## verify_p2.py (the second paper)
 

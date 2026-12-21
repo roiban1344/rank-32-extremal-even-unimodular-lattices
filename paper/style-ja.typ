@@ -21,15 +21,17 @@
 }
 
 #let calc-table-ja() = {
-  block(above: 0.8em, below: 0.4em, text(size: 0.92em, [表 11. 計算とコード。本文の \[C1\] などの参照は、この表の行を指す。]))
+  block(above: 0.8em, below: 0.4em, text(size: 0.92em, [表 11. 計算と公開資料。本文の \[C1\] などの参照は、この表の行を指す。]))
   table(columns: (auto, 1fr, auto), align: (left, left, right),
-    table.header([ID], [計算とコード], [CPU 時間]),
+    table.header([ID], [計算と公開資料], [CPU 時間]),
     ..calcs.map(c => (
       [#c.id #label("calc-" + c.id)],
       {
         calc-ja.at(c.id, default: c.en)
-        linebreak()
-        text(size: 0.8em, c.files.map(f => raw(f.replace("research record: ", "研究記録: "))).join(linebreak()))
+        if c.files.len() > 0 {
+          linebreak()
+          text(size: 0.8em, c.files.map(raw).join(linebreak()))
+        }
       },
       calc-time-ja.at(c.id, default: c.time),
     )).flatten()
@@ -39,14 +41,10 @@
 #let calc2-table-ja(caption: none) = {
   block(above: 0.8em, below: 0.4em, text(size: 0.92em, caption))
   table(columns: (auto, 1fr, auto), align: (left, left, right),
-    table.header([ID], [計算とコード], [CPU 時間]),
+    table.header([ID], [計算], [CPU 時間]),
     ..calcs2.map(c => (
       [#c.id #label("calc2-" + c.id)],
-      {
-        calc2-ja.at(c.id, default: c.en)
-        linebreak()
-        text(size: 0.8em, c.files.map(f => raw(f.replace("research record: ", "研究記録: "))).join(linebreak()))
-      },
+      calc2-ja.at(c.id, default: c.en),
       calc-time-ja.at(c.id, default: c.time),
     )).flatten()
   )

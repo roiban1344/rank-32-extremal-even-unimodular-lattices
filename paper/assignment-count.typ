@@ -1,9 +1,10 @@
 #import "style.typ": *
 #import "computations.typ": *
+#let _version = json("release-files.json").at("version", default: "v(research draft)")
 #show: paper.with(
   lang: "en", title: [An element-assignment computation of the number of extremal even unimodular lattices of rank 32],
   subtitle: [Auxiliary note to “The extremal even unimodular lattices of rank 32”],
-  authors: [roiban1344], date: [Version 2026-11-14.2],
+  authors: [roiban1344], date: [Version #_version.slice(1)],
 )
 
 #show figure.where(kind: table): set block(breakable: true)

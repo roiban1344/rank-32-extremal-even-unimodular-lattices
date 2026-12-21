@@ -632,12 +632,12 @@ The theorem is restricted to decompositions by involutions and by elements of or
 = 9. Computations <s9>
 
 #policy-box[
-*What this section does.* We list the computations of this paper with their code. Computations of [P1] are cited as [P1, C$n$], with the numbers of the version of [P1] in the references.
+*What this section does.* We list the computations of this paper and describe the public data and checks. Computations of [P1] are cited as [P1, C$n$], with the numbers of the version of [P1] in the references.
 ]
 
-#calc2-table(caption: [Table 11. Computations and code. References such as \[A1\] in the text point to the rows of this table.])
+#calc2-table(caption: [Table 11. Computations. References such as \[A1\] in the text point to the rows of this table.])
 
-The programs and their versions are those of [P1, §7.1]: GAP 4.15.1 [GAP], bliss 0.77 [JK07], PARI/GP 2.17.3 [PARI] and SageMath 10.9 [Sage], with our own code in Python 3.12. The data of this paper are the following files of this repository; their SHA-256 digests are in `MANIFEST.json`. The programs and runs of Table 11 are in the research record of [P1] (§7.4 there).
+The programs and their versions are those of [P1, §7.1]: GAP 4.15.1 [GAP], bliss 0.77 [JK07], PARI/GP 2.17.3 [PARI] and SageMath 10.9 [Sage], with our own code in Python 3.12. The data of this paper are the following files of this repository; their SHA-256 digests are in `MANIFEST.json`. Table 12 gives the public data and the verifier for the checks of §2.5.
 
 #ptable(
   columns: 2, align: (left, left),
