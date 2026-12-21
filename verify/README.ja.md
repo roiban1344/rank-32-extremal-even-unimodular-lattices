@@ -156,6 +156,18 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 
 直交補は `A2 ⊗ E8`。最短ベクトルのグラフから `A2` に対応する部分を識別し、格子の自己同型群と位数3の作用の中心化群を求める。ほかの5固定成分を配布データベースから復元し、全自己同型群位数を求める。固定成分と直交補の逆群位数の和は、各々の根なし質量に一致する。全固定成分について共通の56,862剰余類を軌道に分けると、77類の貼り合わせが得られ、すべて極値を与える。極値の貼り合わせの質量は `6903/6400`。
 
+## verify_prime3_6_20.py（型 `3-(6,20)-6` の全貼り合わせ）
+
+上と同じ配布資産と `prime3-exact-short` を使う。
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_6_20.py database-v2.tar.gz \
+    prime3-exact-short prime3-6-20-results --workers 3
+```
+
+Coxeter–Todd 直交補を復元し、全ユニタリ群と判別群への像を求める。その像は指数2であり、固定成分ごとの貼り合わせは1類または2類になる。22固定成分は極値の配布データベースから復元し、残る2成分はノルムを3倍した双対の2近傍から構成する。全固定成分の逆群位数の和は根なし質量 `3275143/7464960` に一致する。貼り合わせ25類のうち23類が極値で、残る2類にノルム2の証人を出す。
+
 ## verify_assets.py（リリースのデータ資産）
 
 `MANIFEST.json` に記載した版のデータ資産を保存し、`python3 -I verify/verify_assets.py ASSET_DIRECTORY --report assets.json` を実行する。各ファイルのサイズと SHA-256 を照合する。不足、読込不能、不一致があれば終了ステータスは1になり、JSON に全資産の状態が残る。

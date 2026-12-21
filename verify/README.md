@@ -157,6 +157,18 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 
 The moving component is `A2 ⊗ E8`. Its shortest-vector graph identifies the `A2` fibers, which determines the automorphism group of the underlying lattice and the centralizer of the order-three rotation. The verifier recovers five other fixed components from the database and computes their exact automorphism groups. The fixed and moving lists attain their analytic rootless masses. The action of each fixed-component group on the common 56,862 cosets gives 77 gluings in all, every one extremal, with extremal mass `6903/6400`.
 
+## verify_prime3_6_20.py (complete type `3-(6,20)-6`)
+
+Use the same release and `prime3-exact-short` helper.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_6_20.py database-v2.tar.gz \
+    prime3-exact-short prime3-6-20-results --workers 3
+```
+
+The verifier recovers the Coxeter–Todd moving component and computes its full unitary group. Its discriminant image has index two, so each fixed component gives one or two double cosets. The program recovers 22 fixed components from the extremal database and constructs the remaining two with a 2-neighbor search on the normalized duals. Their inverse automorphism orders attain the rootless mass `3275143/7464960`. The census gives 25 double cosets, 23 extremal, and a norm-2 witness for each of the other two.
+
 ## verify_assets.py (release data assets)
 
 Run `python3 -I verify/verify_assets.py ASSET_DIRECTORY --report assets.json` with the data assets of the version named in `MANIFEST.json`. The check reads each listed file and verifies its size and SHA-256 digest. Missing, unreadable or mismatched files give exit status 1. The JSON report gives the status of every asset.

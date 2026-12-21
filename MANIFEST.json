@@ -300,13 +300,13 @@
   },
   {
    "path": "verify/README.ja.md",
-   "bytes": 23432,
-   "sha256": "d79e5b7e2bd70f0d8d5ee4a1b19b2bf731fd6b39a04d340ea9fb9d44107047f2"
+   "bytes": 24277,
+   "sha256": "9fdb23a046c6fe8d788aec9a85406a5e205c84a65b86ce853c0e5086e9323771"
   },
   {
    "path": "verify/README.md",
-   "bytes": 21394,
-   "sha256": "88eb170c8749d3bf122d239c33d611d40cca9227e3fd774ff36e1c7f845b987b"
+   "bytes": 22210,
+   "sha256": "148e2038f7b0b9907a9f1da84d7b488f89f30bc281a2ef4337b9a09d3e9c97c1"
   },
   {
    "path": "verify/check_exponent9.py",
@@ -354,6 +354,31 @@
    "sha256": "5bc8020c72a5a2f48c8e63b23facea6857e0e5a3b1e9dd35629fa530ed115bae"
   },
   {
+   "path": "verify/prime3_6_20/check_extremal_fixed.py",
+   "bytes": 6247,
+   "sha256": "ad03ecbe630f2f0caf876a9e97a808d20a9c321e369c8537527667672324b10b"
+  },
+  {
+   "path": "verify/prime3_6_20/check_moving.py",
+   "bytes": 8041,
+   "sha256": "6c93e944c39d7af77eed95d725bd2ccd9280521da81f79f62b984dab834b5461"
+  },
+  {
+   "path": "verify/prime3_6_20/complete_fixed.py",
+   "bytes": 6417,
+   "sha256": "c38825d15170c52876f4edd6d125021ff6a87d0314edc7e7415863b1ec50ad81"
+  },
+  {
+   "path": "verify/prime3_6_20/find_nonextremal_fixed.py",
+   "bytes": 5150,
+   "sha256": "f368b7177453466aea5c0de532a596cc2e03edf8022791d37c6232ac80c5aadb"
+  },
+  {
+   "path": "verify/prime3_6_20/recover_fixed_components.py",
+   "bytes": 5319,
+   "sha256": "6fec7ff6788ee2b52cc81eea24c8be170c7105ad218ac0715b3112aa0567c5ae"
+  },
+  {
    "path": "verify/prime3_8_16/census_fixed.py",
    "bytes": 7308,
    "sha256": "6ad3c2d3cc55684610a821f63c3af36c0067fe556ab7f9bf06ad7cffd8df90ca"
@@ -397,6 +422,11 @@
    "path": "verify/verify_prime3_12_8.py",
    "bytes": 2142,
    "sha256": "4282e80420b1e84be92c54e9c5c8b2a164ad08090b0b656aa7eb8249810d885f"
+  },
+  {
+   "path": "verify/verify_prime3_6_20.py",
+   "bytes": 1708,
+   "sha256": "48df5afac45aed017d1b1278d64aa1e87ae122b88c67a7a49d1a9c2c01edec07"
   },
   {
    "path": "verify/verify_prime3_8_16.py",
