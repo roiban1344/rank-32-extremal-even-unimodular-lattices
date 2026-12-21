@@ -64,6 +64,19 @@ python3 verify/verify.py [report.json]
 有限表示の商と単純切片の位数。後者は、剰余類の数え上げで直接、または
 補題 2.4 の鎖に沿って数えたものである。スクリプトはこれらの位数を入力として表示したうえで、補題 2.4 の鎖の整合性を検査する。
 
+## verify_prime3_pilot.py（第 2 の論文 §6 の二例）
+
+Python 3.12、NumPy 2.3.5、SymPy 1.14.0 を使い、リポジトリのルートから実行する。
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_pilot.py prime3-report.json
+```
+
+入力は `data/largest-groups.jsonl` と `certificates/odd-prime-masses.json`。1スレッドで約4分かかる。型 `3-(9,14)-7` の二つの Gram 行列から、ノルム4以下のベクトルを整数演算で全列挙し、極値性を確認する。最小殻全体から計算した分布により二例の非等長性を示す。表示の正規形の像が相異なることから群位数の下界を得て、最小ベクトルの像の候補数と整数安定化群の全探索から同じ上界を得る。全自己同型群位数はそれぞれ23,328と839,808。
+
+位数3の作用の共役類を列挙し、中心化群位数11,664と104,976を得る。階数14と18の原始成分および貼り合わせの指数を復元し、固定成分どうしと、作用を伴う直交補どうしを結ぶ整数等長写像を得る。JSON にこれらの証人と C8 の記録値との質量照合が残る。この型の完全性の証明には、第 1 の論文の付録 D にある成分の根なし質量の評価も必要になる。
+
 ## verify_database.py（データベースのリリースの添付ファイル）
 
 `python3 verify/verify_database.py database-v2.tar.gz [report.json]` は、データベース [D]、

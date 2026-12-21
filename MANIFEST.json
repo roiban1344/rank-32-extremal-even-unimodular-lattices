@@ -275,13 +275,13 @@
   },
   {
    "path": "verify/README.ja.md",
-   "bytes": 14252,
-   "sha256": "0492c5c5a71008b64dffa55a1dcbfe49f1cdfdea9f009d0176f33ea0029e5cfe"
+   "bytes": 15600,
+   "sha256": "d54aef43ba899ce53ddaef6a974a820f200deac13ed76594d073d88ece49fc47"
   },
   {
    "path": "verify/README.md",
-   "bytes": 12219,
-   "sha256": "507b87cd171314c1936d364ea9f269a95e2f57b858785eeb7a4972ea4d637b94"
+   "bytes": 13626,
+   "sha256": "8fac1a2e5ed6e20aa789ddc4169393c3a6232735ecb2548f4189660f7b2dd2a3"
   },
   {
    "path": "verify/check_exponent9.py",
@@ -312,6 +312,11 @@
    "path": "verify/verify_p2.py",
    "bytes": 26195,
    "sha256": "750077e4df55ac27aea1e97b8ac59485bd4e690ea915f76369384adc2a6fd4da"
+  },
+  {
+   "path": "verify/verify_prime3_pilot.py",
+   "bytes": 21944,
+   "sha256": "f6606ec773e60f7b57cd68b89264b8141818a6a60f9aa58d20544a85ac3fca75"
   }
  ],
  "release_assets": [

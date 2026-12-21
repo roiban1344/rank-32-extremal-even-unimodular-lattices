@@ -65,6 +65,19 @@ Not recomputed (the assumptions of §2.5 of the second paper): the orders \|Aut 
 finitely presented quotients and simple sections, counted by coset enumeration directly or along the chain of
 Lemma 2.4; the script prints these orders as inputs and checks the chains of Lemma 2.4 for consistency.
 
+## verify_prime3_pilot.py (two lattices in P2 §6)
+
+Run from the repository root with Python 3.12, NumPy 2.3.5 and SymPy 1.14.0.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_pilot.py prime3-report.json
+```
+
+The inputs are `data/largest-groups.jsonl` and `certificates/odd-prime-masses.json`. The run took about four minutes on one thread. From the two Gram matrices for type `3-(9,14)-7`, the verifier enumerates all vectors of norm up to 4 with integer bounds, checks extremality, and distinguishes the lattices by a distribution computed on the full minimal shell. Distinct images of the normal forms give a lower bound for each full automorphism group order. Counting possible images of a minimal vector and all integral elements in its stabilizer gives the matching upper bound. The verified orders are 23,328 and 839,808.
+
+The verifier finds the centralizer orders 11,664 and 104,976 by enumerating the conjugates of each order-3 witness. It recovers the primitive components of ranks 14 and 18 and the gluing index, and returns integer isometries identifying the two fixed components and the two orthogonal complements with their actions. The JSON report includes these witnesses and the comparison with the recorded C8 mass. Establishing that these two lattices exhaust the type also requires the rootless component masses of P1 Appendix D.
+
 ## verify_database.py (the release asset of the database)
 
 `python3 verify/verify_database.py database-v2.tar.gz [report.json]` checks the release asset of the database [D],
