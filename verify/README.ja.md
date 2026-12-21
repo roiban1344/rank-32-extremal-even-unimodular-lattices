@@ -103,6 +103,29 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 
 型 `3-(13,6)-5` では、唯一の根なし固定成分の自己同型群が判別形式の直交群と同型であり、双対のノルム $2/3$ の殻が該当する判別類をすべて覆う。型 `3-(6,20)-6` では、Coxeter–Todd 格子の双対のノルム $4/3$ の殻が該当する252判別類をすべて覆う。これらは補題4.3で個々の貼り合わせの極値性を判定するための検査で、二型の成分と貼り合わせの全一覧には追加の検査が要る。
 
+## verify_prime3_gluing_8.py（型 `3-(10,12)-8` の全貼り合わせ）
+
+Python 3.12、NumPy 2.3.5、SymPy 1.14.0 と C++20 のコンパイラを用いる。`database-v2.tar.gz` は `MANIFEST.json` に記載した版の配布資産を使う。
+
+```sh
+c++ -O3 -std=c++20 verify/prime3_line_set_orbits.cpp -o prime3-line-counter
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_gluing_8.py database-v2.tar.gz prime3-line-counter prime3-gluing-8.json
+```
+
+`32.48.156` から両成分を復元し、群位数67,184,640と2,488,320をそれぞれ求める。その逆数が C17・C16 の根なし質量に一致する。固定成分のノルムを3倍した双対では、最短ベクトルが `A2^6` を生成する。その18本の判別直線の組の軌道は604,422要素を持ち、組を保つ群が固定成分の自己同型群の像と一致する。そこで直交補のユニタリ群の射影作用で軌道を分け、命題4.1の両側剰余類を33類すべて求める。各類の中心化群位数を計算し、極値12類を判定する。非極値21類には、成分座標でノルム2の証人を出力する。
+
+## verify_prime3_e8_orbit.py（型 `3-(12,8)-8` の固定成分）
+
+上でコンパイルした `prime3-line-counter` を用いる。
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_e8_orbit.py prime3-line-counter prime3-e8-orbit.json
+```
+
+E8 の Cartan 行列から固定成分を作り、ノルムを3倍した双対の最短ベクトル240本上で自己同型群位数を数える。逆位数と根なし質量の一致を確認する。さらに最短ベクトルが表す120本の判別直線の組の軌道を列挙し、記録された51個の直交補との貼り合わせで共有する56,862剰余類を復元する。
+
 ## verify_assets.py（リリースのデータ資産）
 
 `MANIFEST.json` に記載した版のデータ資産を保存し、`python3 -I verify/verify_assets.py ASSET_DIRECTORY --report assets.json` を実行する。各ファイルのサイズと SHA-256 を照合する。不足、読込不能、不一致があれば終了ステータスは1になり、JSON に全資産の状態が残る。

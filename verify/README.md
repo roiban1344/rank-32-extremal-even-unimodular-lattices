@@ -104,6 +104,29 @@ The C16 and C17 implementations in `code/rank32/` evaluate both formulas in P1 A
 
 The report also checks two discriminant-form reductions. For `3-(13,6)-5`, the unique rootless fixed component has an automorphism group that acts isomorphically on its discriminant form, and its dual shell covers all classes of norm 2/3. For `3-(6,20)-6`, the Coxeter–Todd dual shell covers all 252 classes of norm 4/3. These tests certify the reductions used to decide extremality of individual gluings under Lemma 4.3. The component and gluing inventories for those two types require further checks.
 
+## verify_prime3_gluing_8.py (complete type `3-(10,12)-8`)
+
+Use Python 3.12, NumPy 2.3.5, SymPy 1.14.0 and a C++20 compiler. Supply `database-v2.tar.gz` from the release named in `MANIFEST.json`.
+
+```sh
+c++ -O3 -std=c++20 verify/prime3_line_set_orbits.cpp -o prime3-line-counter
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_gluing_8.py database-v2.tar.gz prime3-line-counter prime3-gluing-8.json
+```
+
+The verifier reconstructs both components from `32.48.156` and computes their group orders, 67,184,640 and 2,488,320. Their inverse orders attain the rootless masses evaluated by C17 and C16, respectively. The shortest vectors of the normalized dual of the fixed component generate `A2^6`. Their 18 discriminant lines have a stabilizer equal to the image of its automorphism group, as certified by the orbit of length 604,422. Orbits under the moving component's projective unitary group therefore give the double cosets of Proposition 4.1. The verifier finds all 33 gluing classes and their centralizer orders. It certifies 12 as extremal and returns a norm-2 witness in component coordinates for each of the remaining 21.
+
+## verify_prime3_e8_orbit.py (fixed component of `3-(12,8)-8`)
+
+Use the same compiled `prime3-line-counter`.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_e8_orbit.py prime3-line-counter prime3-e8-orbit.json
+```
+
+The verifier constructs the fixed component from the E8 Cartan matrix. It counts its automorphisms on the 240 shortest vectors of the normalized dual and checks that the inverse order attains the rootless mass. It then enumerates the orbit of the 120 discriminant lines represented by those vectors. The orbit has 56,862 elements, giving the common coset set for gluing the 51 recorded moving components of this type.
+
 ## verify_assets.py (release data assets)
 
 Run `python3 -I verify/verify_assets.py ASSET_DIRECTORY --report assets.json` with the data assets of the version named in `MANIFEST.json`. The check reads each listed file and verifies its size and SHA-256 digest. Missing, unreadable or mismatched files give exit status 1. The JSON report gives the status of every asset.
