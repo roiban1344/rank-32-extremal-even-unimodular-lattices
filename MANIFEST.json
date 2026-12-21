@@ -275,13 +275,13 @@
   },
   {
    "path": "verify/README.ja.md",
-   "bytes": 17010,
-   "sha256": "9a758fc544f8e0a88e673bc16217dd10eaf75b20b05f8a12a5ff5e98e80a16c4"
+   "bytes": 17215,
+   "sha256": "7fa61d2f01073917537d152cb988295f142543acd462c916aea1f9ee479f1c7e"
   },
   {
    "path": "verify/README.md",
-   "bytes": 15036,
-   "sha256": "b2cb1e965ed0efaf66ddc473da336d2ab6ff5dba60cc85a184a420d51036a922"
+   "bytes": 15247,
+   "sha256": "450f2bedb3fb968f17e8e56ab01bbe13816928070eb662343ff860d4f5429ebe"
   },
   {
    "path": "verify/check_exponent9.py",
@@ -315,13 +315,13 @@
   },
   {
    "path": "verify/verify_prime3_pilot.py",
-   "bytes": 21969,
-   "sha256": "633194fb6a7254e073be7e03f66d84d28dd56ae3dc96f650369564443d787508"
+   "bytes": 22166,
+   "sha256": "ee89e1bb0f3313e33450b3d4c15e4886e8b263579924acbcc85eab12d933d1e5"
   },
   {
    "path": "verify/verify_prime3_singleton.py",
-   "bytes": 11684,
-   "sha256": "585c081815d4fab68e72c6792922da6b99574e3366996129ac7c6e4a2a91c956"
+   "bytes": 12201,
+   "sha256": "3f788df3b2d76522fc1372d776ea3f700c3258504d72499c0402b62265daed77"
   }
  ],
  "release_assets": [

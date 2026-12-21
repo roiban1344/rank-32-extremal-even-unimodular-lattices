@@ -130,24 +130,31 @@ def conjugacy_orbit(action, group, p2):
     return seen
 
 
-def ambient_upper(shell, dual, orbits, pilot):
+def ambient_upper(shell, dual, orbits, orbit_labels, pilot):
     profile = Counter()
     candidates = []
+    global_triangles = np.empty(len(shell), dtype=np.int64)
     for i, size in orbits:
         local, gram = pilot["local_gram"](shell, dual, i)
         incidence = pilot["triangle_incidence"](gram)
         triangles, remainder = divmod(int(incidence.sum()), 3)
         pilot["require"](remainder == 0, "Incorrect triangle count")
         profile[triangles] += size
+        global_triangles[orbit_labels == i] = triangles
         candidates.append((i, size, triangles, incidence))
-    # A larger known orbit has a smaller stabilizer. Among orbits separated
-    # by the triangle count, try it first to keep the exact search small.
+    # A triangle count from the full shell is invariant under any isometry.
+    # Use these counts as additional colors on the neighbors of the root.
     for i, size, triangles, incidence in reversed(candidates):
         local, gram = pilot["local_gram"](shell, dual, i)
         if size == profile[triangles] and pilot["rank_mod3"](Matrix(local.tolist())) == 32:
-            stabilizer, visits = pilot["exact_root_stabilizer"](local, gram, incidence)
+            neighbors = pilot["checked_matmul"](dual, shell[i]) == 2
+            colors = np.unique(np.column_stack((incidence, global_triangles[neighbors])),
+                               axis=0, return_inverse=True)[1]
+            chain = pilot["reference_chain"](gram, colors)[1]
+            factors = [count for _, count, _ in chain]
+            stabilizer = prod(factors)
             return {"root": shell[i].tolist(), "image_candidates": profile[triangles],
-                    "stabilizer_order": stabilizer, "search_nodes": visits,
+                    "stabilizer_upper_bound": stabilizer, "root_chain_factors": factors,
                     "order": profile[triangles] * stabilizer}
     raise ValueError("No spanning rooted graph with a distinguished orbit")
 
@@ -183,7 +190,8 @@ def verify_lattice(row, pilot, p2):
     group = p2["Group"](gram, p2["inverse_integer"](gram), generators)
     require(group.preserves and group.inverse_ok, "A witness or generator is not an integral isometry")
     matrices = np.asarray(group.m, dtype=np.int64)
-    orbits = sorted(pilot["shell_orbits"](shell, matrices), key=lambda orbit: orbit[1])
+    orbit_labels = np.empty(len(shell), dtype=np.int64)
+    orbits = sorted(pilot["shell_orbits"](shell, matrices, orbit_labels), key=lambda orbit: orbit[1])
     generated_order, representation = group_order_on_shell_subset(shell, orbits, matrices, pilot)
     action_row = p2["mat"](serialize(action.T))
     orbit = conjugacy_orbit(action_row, group, p2)
@@ -197,7 +205,7 @@ def verify_lattice(row, pilot, p2):
     require(centralizer == upper, "Centralizer bounds do not match")
     print("Full centralizer order", centralizer, flush=True)
 
-    ambient = ambient_upper(shell, dual, orbits, pilot)
+    ambient = ambient_upper(shell, dual, orbits, orbit_labels, pilot)
     require(generated_order == ambient["order"] == row["aut"], "Full automorphism group bounds do not match")
     print("Full automorphism group order", generated_order, flush=True)
     return {

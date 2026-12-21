@@ -123,7 +123,7 @@ def generated_group(row, verify, rng):
     return G, verify["Group"](G, Ginv, pr["generators"]), order, seed[0].tolist()
 
 
-def shell_orbits(shell, generators):
+def shell_orbits(shell, generators, orbit_labels=None):
     lookup = {row.tobytes(): i for i, row in enumerate(shell)}
     require(len(lookup) == len(shell), "最小殻に重複がある")
     unseen = set(lookup)
@@ -132,6 +132,8 @@ def shell_orbits(shell, generators):
         if key not in unseen:
             continue
         unseen.remove(key)
+        if orbit_labels is not None:
+            orbit_labels[i] = i
         todo = shell[i:i + 1]
         size = 1
         while len(todo):
@@ -142,6 +144,8 @@ def shell_orbits(shell, generators):
                     require(k in lookup, "作用が最小殻を保たない")
                     if k in unseen:
                         unseen.remove(k)
+                        if orbit_labels is not None:
+                            orbit_labels[lookup[k]] = i
                         found.append(image)
             todo = np.asarray(found, dtype=np.int64)
             size += len(found)
