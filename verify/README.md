@@ -74,7 +74,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
   python3 -BI verify/verify_prime3_pilot.py prime3-report.json
 ```
 
-The inputs are `data/largest-groups.jsonl` and `certificates/odd-prime-masses.json`. The run took about four minutes on one thread. From the two Gram matrices for type `3-(9,14)-7`, the verifier enumerates all vectors of norm up to 4 with integer bounds, checks extremality, and distinguishes the lattices by a distribution computed on the full minimal shell. Distinct images of the normal forms give a lower bound for each full automorphism group order. Counting possible images of a minimal vector and all integral elements in its stabilizer gives the matching upper bound. The verified orders are 23,328 and 839,808.
+The inputs are `data/largest-groups.jsonl` and `certificates/odd-prime-masses.json`. From the two Gram matrices for type `3-(9,14)-7`, the verifier enumerates all vectors of norm up to 4 with integer bounds, checks extremality, and distinguishes the lattices by a distribution computed on the full minimal shell. Distinct images of the normal forms give a lower bound for each full automorphism group order. Counting possible images of a minimal vector and bounding the stabilizer of that vector gives the matching upper bound. The verified orders are 23,328 and 839,808.
 
 The verifier finds the centralizer orders 11,664 and 104,976 by enumerating the conjugates of each order-3 witness. It recovers the primitive components of ranks 14 and 18 and the gluing index, and returns integer isometries identifying the two fixed components and the two orthogonal complements with their actions. The JSON report includes these witnesses and the comparison with the recorded C8 mass. Establishing that these two lattices exhaust the type also requires the rootless component masses of P1 Appendix D.
 
@@ -91,11 +91,27 @@ The verifier starts from the released Gram matrix of `32.26542080.1` and verifie
 
 For the order-3 witness, the verifier reconstructs the primitive fixed and moving components and the graph of the discriminant anti-isometry. The 32 conjugates give a centralizer subgroup of order 829,440. The colored minimal-vector graphs give upper bounds of 3 for the discriminant kernel of the fixed component and 276,480 for the unitary group of the moving component. An element of the centralizer that fixes the moving component must act trivially on the discriminant group of the fixed component. The product of the two bounds gives the matching upper bound of 829,440. The report includes component bases, the gluing projections, and the comparison with C8. A proof that this lattice exhausts the type also uses the rootless component masses in Appendix D of P1.
 
+## verify_prime3_completeness.py (order-three masses and two complete types)
+
+Use Python 3.12, NumPy 2.3.5 and SymPy 1.14.0. This command uses the tracked files in this checkout.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_completeness.py prime3-completeness.json
+```
+
+The C16 and C17 implementations in `code/rank32/` evaluate both formulas in P1 Appendix D over the rationals, generating the required root-system data in memory. The verifier compares the results with the recorded weights in all 21 order-three component genera. It also reruns the two matrix verifiers above. For `3-(9,14)-7` and `3-(10,12)-6`, the verified gluing mass equals the upper bound from the two evaluated rootless masses and Proposition 4.1. The report therefore certifies two lattices in the former type and one in the latter.
+
+The report also checks two discriminant-form reductions. For `3-(13,6)-5`, the unique rootless fixed component has an automorphism group that acts isomorphically on its discriminant form, and its dual shell covers all classes of norm 2/3. For `3-(6,20)-6`, the Coxeter–Todd dual shell covers all 252 classes of norm 4/3. These tests certify the reductions used to decide extremality of individual gluings under Lemma 4.3. The component and gluing inventories for those two types require further checks.
+
+## verify_assets.py (release data assets)
+
+Run `python3 -I verify/verify_assets.py ASSET_DIRECTORY --report assets.json` with the data assets of the version named in `MANIFEST.json`. The check reads each listed file and verifies its size and SHA-256 digest. Missing, unreadable or mismatched files give exit status 1. The JSON report gives the status of every asset.
+
 ## verify_database.py (the release asset of the database)
 
 `python3 verify/verify_database.py database-v2.tar.gz [report.json]` checks the release asset of the database [D],
-version 2, against this repository (standard Python only; about half an hour and 1.2 GB of memory). Without the asset it prints
-SKIP and exits with status 0. With `--label 32.<|Aut L|>.<i>` it prints the record of one lattice.
+version 2, against this repository (standard Python only; about half an hour and 1.2 GB of memory). An explicitly named missing asset, or a missing asset when `--label` is used, gives exit status 1. With both arguments omitted a missing default asset gives SKIP. With `--label 32.<|Aut L|>.<i>` the verifier prints the record of one lattice.
 
 | Section | What is checked |
 |---|---|

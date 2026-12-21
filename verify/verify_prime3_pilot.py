@@ -391,12 +391,16 @@ def verify_lattice(row, verify, rng):
     generators = np.asarray(group.m, dtype=np.int64)
     profile = Counter()
     orbit_data = []
-    for i, size in shell_orbits(shell, generators):
+    orbit_labels = np.empty(len(shell), dtype=np.int64)
+    orbits = list(shell_orbits(shell, generators, orbit_labels))
+    global_triangles = np.empty(len(shell), dtype=np.int64)
+    for i, size in orbits:
         local, gram = local_gram(shell, dual, i)
         incidence = triangle_incidence(gram)
         signature, rem = divmod(int(incidence.sum()), 3)
         require(rem == 0, "三角形の頂点数の和が3で割り切れない")
         profile[signature] += size
+        global_triangles[orbit_labels == i] = signature
         orbit_data.append((i, signature, incidence))
 
     # 根付きグラフの安定化群を上から抑え、根の候補は全最小殻の不変量から抑える。
@@ -406,14 +410,17 @@ def verify_lattice(row, verify, rng):
         local, gram = local_gram(shell, dual, i)
         if rank_mod3(Matrix(local.tolist())) != 32:
             continue
-        _, chain, _ = reference_chain(gram, incidence)
+        neighbors = checked_matmul(dual, shell[i]) == 2
+        colors = np.unique(np.column_stack((incidence, global_triangles[neighbors])),
+                           axis=0, return_inverse=True)[1]
+        _, chain, _ = reference_chain(gram, colors)
         factors = [factor for _, factor, _ in chain]
         guess = profile[signature] * prod(factors)
         require(guess >= subgroup_order, "全群の上界が生成群の位数を下回る")
         if upper is None or guess < upper["order"]:
             upper = {"root": shell[i].tolist(), "order": guess,
                      "root_candidates": profile[signature], "root_stabilizer_factors": factors}
-            best = local, gram, incidence
+            best = local, gram, colors
         if guess == subgroup_order:
             break
     require(upper is not None, "根付きグラフで有効な全群の上界が得られない")
@@ -436,11 +443,8 @@ def verify_lattice(row, verify, rng):
     return result, components
 
 
-def main():
+def compute():
     require(__debug__, "検査を有効にして実行する")
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path)
-    args = parser.parse_args()
     verify = runpy.run_path(str(ROOT / "verify/verify_p2.py"))
     rng = np.random.default_rng(20261221)
     with (ROOT / "data/largest-groups.jsonl").open() as stream:
@@ -470,7 +474,14 @@ def main():
            "component_isometries": isometries, "recorded_mass_identity": str(lhs)}
     out["component_lists_recomputed"] = False
     require(all(r["full_group_verified"] for r in results), "全自己同型群の位数の上界が未確定")
-    args.output.write_text(json.dumps(out, indent=2) + "\n")
+    return out
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    args.output.write_text(json.dumps(compute(), indent=2) + "\n")
 
 
 if __name__ == "__main__":

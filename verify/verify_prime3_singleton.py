@@ -221,10 +221,7 @@ def verify_lattice(row, pilot, p2):
     }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path)
-    args = parser.parse_args()
+def compute():
     pilot = runpy.run_path(str(ROOT / "verify/verify_prime3_pilot.py"))
     p2 = runpy.run_path(str(ROOT / "verify/verify_p2.py"))
     with (ROOT / "data/largest-groups.jsonl").open() as stream:
@@ -234,7 +231,14 @@ def main():
     case, = [r for r in cert["types"] if r["type"] == TYPE]
     pilot["require"](result["orthogonal_group_order"] == case["order_O_q"]
                      and Fraction(result["gluing_mass"]) == Fraction(case["extremal_mass"]), "C8 disagrees")
-    args.output.write_text(json.dumps(result, indent=2) + "\n")
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    args.output.write_text(json.dumps(compute(), indent=2) + "\n")
 
 
 if __name__ == "__main__":

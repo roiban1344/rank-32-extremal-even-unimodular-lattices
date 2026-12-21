@@ -114,6 +114,31 @@
    "sha256": "828f990ad36135d3934902c598f5d1230ab7a419ad1e2dc8e1aa0210d301aec6"
   },
   {
+   "path": "code/rank32/__init__.py",
+   "bytes": 538,
+   "sha256": "29f39b0081ea2d161e92b68bf4d8a1efdf4ed3ab03ce2977dd29bea61550ed1f"
+  },
+  {
+   "path": "code/rank32/hermitian_mass_gaussian.py",
+   "bytes": 72244,
+   "sha256": "cc072fef74caf9f73b5f20ed7874e223eff44f3a0ae33f0e6ad28d6109ae9d37"
+  },
+  {
+   "path": "code/rank32/io.py",
+   "bytes": 4263,
+   "sha256": "c07daf4dda75eb0c740149cfca7cebc1ca9a5c71208226bb8ba1a18f3a64ce05"
+  },
+  {
+   "path": "code/rank32/rootless_eisenstein_mass.py",
+   "bytes": 21613,
+   "sha256": "729e8b486fd53296fdc523d57c06c05b99e7ad58af81b2dd869b1c35494d5fa0"
+  },
+  {
+   "path": "code/rank32/rootless_mass_p_elementary.py",
+   "bytes": 56834,
+   "sha256": "75721b643ae3ec8d52b3cfcd8405126182c6f18548fa3e1c33c7f693ef42339b"
+  },
+  {
    "path": "data/README.ja.md",
    "bytes": 16205,
    "sha256": "cc17c37d70f057f7328a75c56b84575834250f0ee8ebe81f5fe1381d0edf5c8c"
@@ -275,13 +300,13 @@
   },
   {
    "path": "verify/README.ja.md",
-   "bytes": 17215,
-   "sha256": "7fa61d2f01073917537d152cb988295f142543acd462c916aea1f9ee479f1c7e"
+   "bytes": 19051,
+   "sha256": "4c02a7164cd597ac2af9799ffe1404f4eb34c5f7d6427af99977c530462885c2"
   },
   {
    "path": "verify/README.md",
-   "bytes": 15247,
-   "sha256": "450f2bedb3fb968f17e8e56ab01bbe13816928070eb662343ff860d4f5429ebe"
+   "bytes": 17056,
+   "sha256": "42376992f65f8bb671c3f790007d648d6b723d574069dfce7a722d450115bf49"
   },
   {
    "path": "verify/check_exponent9.py",
@@ -304,9 +329,14 @@
    "sha256": "9b9f862788f30e62f88fafdbb14a1927e1f7b1a1f3f20e0da840f3da7bf5ff6a"
   },
   {
+   "path": "verify/verify_assets.py",
+   "bytes": 2731,
+   "sha256": "8cc40e7ee76155d94d07caa09536e872da32e9b086688f2d932191fd0407767f"
+  },
+  {
    "path": "verify/verify_database.py",
-   "bytes": 10959,
-   "sha256": "f23809e3d3b2dbe5619f39458dfdd2360918c3c62e83fa903bff17e23e33c16f"
+   "bytes": 11274,
+   "sha256": "c91946f87f04a7949d33f87686ce2f618ac6402e511777820accc8e42a5e2fb6"
   },
   {
    "path": "verify/verify_p2.py",
@@ -314,14 +344,19 @@
    "sha256": "750077e4df55ac27aea1e97b8ac59485bd4e690ea915f76369384adc2a6fd4da"
   },
   {
+   "path": "verify/verify_prime3_completeness.py",
+   "bytes": 8448,
+   "sha256": "d1ca4d9ce7b0b131d81a245ac66a6717607891c556ed205adec3fe166e45f9b9"
+  },
+  {
    "path": "verify/verify_prime3_pilot.py",
-   "bytes": 22166,
-   "sha256": "ee89e1bb0f3313e33450b3d4c15e4886e8b263579924acbcc85eab12d933d1e5"
+   "bytes": 22611,
+   "sha256": "9a4379c499204bc884dd081b07763c7d0d7e8e2114c3676de28e1b9537808a38"
   },
   {
    "path": "verify/verify_prime3_singleton.py",
-   "bytes": 12201,
-   "sha256": "3f788df3b2d76522fc1372d776ea3f700c3258504d72499c0402b62265daed77"
+   "bytes": 12239,
+   "sha256": "b74658b61abe37fe1e08564cc83dae991788e1e188ad6c1da36531be91cbd73e"
   }
  ],
  "release_assets": [
