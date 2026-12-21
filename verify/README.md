@@ -145,6 +145,18 @@ For each verified component, the program partitions the common 56,862-element co
 
 The full census gives 51 moving components, 15,423 gluings, and 5,872 extremal pairs. The moving-component mass is `65919403483/2612138803200` and the extremal gluing mass is `10167465989/11197440`.
 
+## verify_prime3_8_16.py (complete type `3-(8,16)-8`)
+
+Use the same release and executable helpers.
+
+```sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  python3 -BI verify/verify_prime3_8_16.py database-v2.tar.gz \
+    prime3-exact-short prime3-line-counter prime3-8-16-results
+```
+
+The moving component is `A2 ⊗ E8`. Its shortest-vector graph identifies the `A2` fibers, which determines the automorphism group of the underlying lattice and the centralizer of the order-three rotation. The verifier recovers five other fixed components from the database and computes their exact automorphism groups. The fixed and moving lists attain their analytic rootless masses. The action of each fixed-component group on the common 56,862 cosets gives 77 gluings in all, every one extremal, with extremal mass `6903/6400`.
+
 ## verify_assets.py (release data assets)
 
 Run `python3 -I verify/verify_assets.py ASSET_DIRECTORY --report assets.json` with the data assets of the version named in `MANIFEST.json`. The check reads each listed file and verifies its size and SHA-256 digest. Missing, unreadable or mismatched files give exit status 1. The JSON report gives the status of every asset.

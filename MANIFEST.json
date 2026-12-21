@@ -300,13 +300,13 @@
   },
   {
    "path": "verify/README.ja.md",
-   "bytes": 22525,
-   "sha256": "36efa57c86e115a8a74c91f9bfe636ac8ddd4165d80ea868e1ed6052909bd2ea"
+   "bytes": 23432,
+   "sha256": "d79e5b7e2bd70f0d8d5ee4a1b19b2bf731fd6b39a04d340ea9fb9d44107047f2"
   },
   {
    "path": "verify/README.md",
-   "bytes": 20561,
-   "sha256": "8d1127a6da5a7a06a94c239aa95ee98a7ab8bdb846ef6e1a7d34f27a2a994245"
+   "bytes": 21394,
+   "sha256": "88eb170c8749d3bf122d239c33d611d40cca9227e3fd774ff36e1c7f845b987b"
   },
   {
    "path": "verify/check_exponent9.py",
@@ -354,6 +354,21 @@
    "sha256": "5bc8020c72a5a2f48c8e63b23facea6857e0e5a3b1e9dd35629fa530ed115bae"
   },
   {
+   "path": "verify/prime3_8_16/census_fixed.py",
+   "bytes": 7308,
+   "sha256": "6ad3c2d3cc55684610a821f63c3af36c0067fe556ab7f9bf06ad7cffd8df90ca"
+  },
+  {
+   "path": "verify/prime3_8_16/check_tensor.py",
+   "bytes": 6751,
+   "sha256": "7036b7c31bd3dc35614bcc714479050dbad3a0e7b40591564997fe15ba4ed2dd"
+  },
+  {
+   "path": "verify/prime3_8_16/recover_fixed.py",
+   "bytes": 5908,
+   "sha256": "9c2518563e226cc044a3b400944c0bbd797b9f0df572aa690b3994ce53cac105"
+  },
+  {
    "path": "verify/prime3_line_set_orbits.cpp",
    "bytes": 6170,
    "sha256": "a00bb6bab0ab3de528a4b4d2c39a8efbfa25a6b66ce1a725fb1b16f345f7b7c6"
@@ -382,6 +397,11 @@
    "path": "verify/verify_prime3_12_8.py",
    "bytes": 2142,
    "sha256": "4282e80420b1e84be92c54e9c5c8b2a164ad08090b0b656aa7eb8249810d885f"
+  },
+  {
+   "path": "verify/verify_prime3_8_16.py",
+   "bytes": 1369,
+   "sha256": "3622f5a184120ab28ac00f79cac6f21cddf7ebec9932aba9263b9ecd2ec1a08c"
   },
   {
    "path": "verify/verify_prime3_completeness.py",
