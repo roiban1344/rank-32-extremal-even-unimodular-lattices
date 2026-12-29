@@ -1,5 +1,11 @@
 # The extremal even unimodular lattices of rank 32
 
+> **This repository is archived.** The complete list of all 11,044,268 extremal even unimodular lattices of
+> dimension 32, with the paper *Classification of the extremal even unimodular lattices of dimension 32*, is at
+> <https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices>. Data and verification kit:
+> <https://doi.org/10.5281/zenodo.25716020>. Database: <https://math.roiban1344.com/extremal32/>.
+> The earlier versions below are kept unchanged as a record.
+
 English | [日本語](README.ja.md)
 
 This repository accompanies two papers, published together in each version:

@@ -1,5 +1,11 @@
 # 階数 32 の極値偶ユニモジュラー格子
 
+> **このリポジトリはアーカイブ済み。** 32次元の極値偶ユニモジュラー格子全11,044,268個の完全な一覧と論文
+> *Classification of the extremal even unimodular lattices of dimension 32* は
+> <https://github.com/roiban1344/dim32-extremal-even-unimodular-lattices>。データと検証キット：
+> <https://doi.org/10.5281/zenodo.25716020>。データベース：<https://math.roiban1344.com/extremal32/ja/>。
+> 以下の旧バージョンは記録として変更せずに残す。
+
 [English](README.md) | 日本語
 <!-- sync-extra: 32 32 （二つの論文の表題の日本語訳にある数） -->
 
